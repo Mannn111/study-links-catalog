@@ -1,20 +1,16 @@
 'use strict';
 const by=id=>document.getElementById(id);
 const mk=(tag,text,klass)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(klass)el.className=klass;return el;};
-const from64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const safe=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&!/token|signature|x-amz-|password|access_key|session=|auth=/i.test(u.href)?u.href:null;}catch{return null;}};
 const link=(v,klass)=>{const dest=safe(v.url);if(!dest)return null;const el=mk('a',v.label,klass);el.href=dest;el.target='_blank';el.rel='noopener noreferrer';return el;};
-async function init(){
- const keyText=location.hash.slice(1);
- if(!/^[A-Za-z0-9_-]{43}$/.test(keyText)){by('status').textContent='Каталог закрыт. Открой личную ссылку, которую получил в чате.';return;}
+async function load(file){
+ if(!file)return;
  try{
-  const data=await fetch('./catalog.enc.json',{cache:'no-store',credentials:'omit'});
-  if(!data.ok)throw Error('fetch');const {iv,payload}=await data.json();
-  const key=await crypto.subtle.importKey('raw',from64(keyText),'AES-GCM',false,['decrypt']);
-  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:from64(iv)},key,from64(payload));
-  const d=JSON.parse(new TextDecoder().decode(plain));
-  if(!Array.isArray(d.lessons)||!Array.isArray(d.resources))throw Error('shape');
-  by('status').hidden=true;by('catalog').hidden=false;
+  if(file.size>2_000_000)throw Error('size');
+  const d=JSON.parse(await file.text());
+  const okLink=x=>!!x&&typeof x.label==='string'&&typeof x.url==='string'&&!!safe(x.url);
+  if(!Array.isArray(d.lessons)||!Array.isArray(d.resources)||!d.resources.every(okLink)||!d.lessons.every(v=>v&&['title','month','date'].every(k=>typeof v[k]==='string')&&Array.isArray(v.links)&&v.links.every(okLink)))throw Error('shape');
+  by('status').textContent='Файл открыт.';by('catalog').hidden=false;by('month').replaceChildren(new Option('Все месяцы',''));by('resources').replaceChildren();
   for(const name of new Set(d.lessons.map(v=>v.month))){const el=mk('option',name);el.value=name;by('month').append(el);}
   for(const v of d.resources){const a=link(v,'resource');if(a)by('resources').append(a);}
   by('coverage').textContent=d.coverage||'';
@@ -34,7 +30,7 @@ async function init(){
    }
    if(!rows.length)by('list').append(mk('p','Ничего не нашлось. Проверь запрос или сбрось месяц.','empty'));
   };
-  by('search').addEventListener('input',paint);by('month').addEventListener('change',paint);paint();
- }catch{by('status').textContent='Не удалось открыть каталог. Попробуй ещё раз открыть личную ссылку из чата.';}
+  by('search').oninput=paint;by('month').onchange=paint;paint();
+ }catch{by('status').textContent='Не удалось открыть файл. Выбери catalog.json из закрытого репозитория.';}
 }
-init();
+by('import').addEventListener('change',e=>load(e.target.files[0]));
