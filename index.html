@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#111522"><title>Конспект · Личный каталог</title>
+<style>
+:root{color-scheme:dark;--base:#111522;--panel:#1a2031;--panel2:#222b40;--stroke:#343f58;--fg:#f6f7ff;--muted:#a9b5ce;--accent:#a5baff;--hot:#ffcc98;font:16px/1.5 system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--fg);background:radial-gradient(ellipse at 82% 0%,#253458,transparent 58%),var(--base);min-height:100vh}
+main{width:min(980px,100%);margin:auto;padding:clamp(23px,6vw,70px) clamp(18px,5vw,40px) 60px}
+header{margin-bottom:24px}.kicker{text-transform:uppercase;letter-spacing:.13em;font-weight:720;color:var(--hot);font-size:.77rem}
+h1{font-size:clamp(2.35rem,6.6vw,4.4rem);line-height:1;margin:.3em 0 .25em;letter-spacing:-.06em} h2{color:var(--accent);font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;margin:27px 0 11px}h3{margin:0;font-size:1.13rem}p{margin:0;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr minmax(128px,180px);gap:10px;margin:24px 0 10px}
+input,select,button{font:inherit;color:var(--fg)}input,select{width:100%;padding:11px 13px;background:var(--panel);border:1px solid var(--stroke);border-radius:11px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}input::placeholder{color:var(--muted)}.mini{font-size:.88rem;color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--stroke);border-radius:16px;padding:15px 17px;margin:9px 0}
+.card header{margin:0 0 10px;display:flex;align-items:baseline;gap:8px 13px;flex-wrap:wrap}.date{font-size:.82rem;color:var(--hot);white-space:nowrap}.links{display:flex;flex-wrap:wrap;gap:7px}
+a{color:var(--accent)}a.chip{display:inline-flex;align-items:center;text-decoration:none;padding:7px 10px;border-radius:8px;background:var(--panel2);border:1px solid transparent;font-size:.88rem;min-height:38px}
+a:hover{border-color:var(--accent);text-decoration:underline}details{margin-top:22px}summary{cursor:pointer;color:var(--accent)}.resource{display:inline-flex;margin:5px 12px 5px 0}
+.empty{padding:16px 0;max-width:57ch}.lock{background:var(--panel);border:1px solid var(--stroke);border-radius:15px;padding:18px 20px;max-width:560px}
+@media(max-width:470px){.controls{grid-template-columns:1fr}.card{padding:13px}.links{gap:6px}}
+</style></head>
+<body><main><header><div class="kicker">ЕГЭ · Личная библиотека</div><h1>Конспект</h1><p>Уроки, короткие записи и материалы в одном месте.</p></header>
+<p id="status" class="lock" role="status">Открываю каталог…</p>
+<section id="catalog" hidden><div class="controls">
+<input id="search" aria-label="Поиск по теме или материалу" placeholder="Например, социализация" type="search">
+<select id="month" aria-label="Месяц"><option value="">Все месяцы</option></select></div>
+<p class="mini" id="count" aria-live="polite"></p><div id="list"></div>
+<details id="extras"><summary>Кабинет, расписание и архив PDF</summary><div id="resources"></div></details><p class="mini" id="coverage"></p>
+</section></main><script src="main.js" defer></script></body></html>
