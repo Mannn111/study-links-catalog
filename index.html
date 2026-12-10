@@ -22,7 +22,7 @@ a:hover{border-color:var(--accent);text-decoration:underline}details{margin-top:
 @media(max-width:470px){.controls{grid-template-columns:1fr}.card{padding:13px}.links{gap:6px}}
 </style></head>
 <body><main><header><div class="kicker">ЕГЭ · Личная библиотека</div><h1>Конспект</h1><p>Уроки, короткие записи и материалы в одном месте.</p></header>
-<p id="status" class="lock" role="status">Открываю каталог…</p>
+<div class="lock"><label for="import"><b>Открыть файл со ссылками</b></label><p class="mini">Выбери catalog.json из закрытого репозитория. Ссылки читаются в браузере и никуда не отправляются.</p><input id="import" type="file" accept=".json,application/json"></div><p id="status" class="mini" role="status"></p>
 <section id="catalog" hidden><div class="controls">
 <input id="search" aria-label="Поиск по теме или материалу" placeholder="Например, социализация" type="search">
 <select id="month" aria-label="Месяц"><option value="">Все месяцы</option></select></div>
